@@ -173,6 +173,84 @@ const serviceCategories = [
     ],
   },
   {
+    category: "Professional Makeup & Hair Styling",
+    emoji: "💄",
+    items: [
+      {
+        id: "partyMakeup",
+        icon: <Sparkles className="w-5 h-5" />,
+        title: "Party Makeup",
+        description:
+          "Glamorous, long-lasting party makeup for every celebration and event.",
+        priceLabel: "Starting ₹1,500",
+        serviceType: ServiceType.makeup,
+      },
+      {
+        id: "engagementMakeup",
+        icon: <Heart className="w-5 h-5" />,
+        title: "Engagement Makeup",
+        description:
+          "Radiant and elegant makeup for your special engagement day.",
+        priceLabel: "Starting ₹3,000",
+        serviceType: ServiceType.makeup,
+      },
+      {
+        id: "receptionMakeup",
+        icon: <Award className="w-5 h-5" />,
+        title: "Reception Makeup",
+        description:
+          "Stunning reception looks with premium HD and airbrush techniques.",
+        priceLabel: "Starting ₹4,000",
+        serviceType: ServiceType.makeup,
+      },
+      {
+        id: "hairBlowDry",
+        icon: <Scissors className="w-5 h-5" />,
+        title: "Hair Blow Dry & Setting",
+        description:
+          "Professional blow dry and styling for a sleek, voluminous finish.",
+        priceLabel: "Starting ₹300",
+        serviceType: ServiceType.hairStyling,
+      },
+      {
+        id: "hairStraightening",
+        icon: <Gem className="w-5 h-5" />,
+        title: "Hair Straightening",
+        description:
+          "Smooth, frizz-free straight hair using professional-grade tools.",
+        priceLabel: "Starting ₹500",
+        serviceType: ServiceType.hairStyling,
+      },
+      {
+        id: "hairCurls",
+        icon: <Star className="w-5 h-5" />,
+        title: "Hair Curling & Waves",
+        description:
+          "Beautiful curls and waves crafted to complement your style perfectly.",
+        priceLabel: "Starting ₹500",
+        serviceType: ServiceType.hairStyling,
+      },
+      {
+        id: "hairUpdo",
+        icon: <Sparkles className="w-5 h-5" />,
+        title: "Bridal Bun & Updo",
+        description:
+          "Elegant bridal buns, updos and traditional hairstyles for every occasion.",
+        priceLabel: "Starting ₹800",
+        serviceType: ServiceType.hairStyling,
+      },
+      {
+        id: "sareedrap",
+        icon: <Heart className="w-5 h-5" />,
+        title: "Saree Draping",
+        description:
+          "Expert saree draping in various styles — Bengali, Gujarati, Maharashtrian and more.",
+        priceLabel: "Starting ₹300",
+        serviceType: ServiceType.bridalPackage,
+      },
+    ],
+  },
+  {
     category: "Skin & Body",
     emoji: "✨",
     items: [
@@ -411,11 +489,21 @@ export default function App() {
               className="focus:outline-none"
               aria-label="Go to home"
             >
-              <img
-                src="/assets/generated/nitya-logo-pink-transparent.dim_400x200.png"
-                alt="Nitya Beauty Parlour"
-                className="h-10 lg:h-12 w-auto object-contain"
-              />
+              <div className="flex items-center gap-3">
+                <img
+                  src="/assets/generated/nitya-logo-transparent.dim_400x400.png"
+                  alt="Nitya Beauty Parlour Logo"
+                  className="w-12 h-12 rounded-full object-cover border-2 border-rose-300 shadow-md"
+                />
+                <div className="hidden sm:block">
+                  <div className="font-serif font-bold text-rose-dark text-sm leading-tight">
+                    Nitya
+                  </div>
+                  <div className="text-gray-600 text-xs tracking-wider">
+                    Beauty Parlour
+                  </div>
+                </div>
+              </div>
             </button>
 
             <nav className="hidden lg:flex items-center gap-1">
@@ -513,13 +601,13 @@ export default function App() {
       <section
         ref={sectionRefs.Home}
         id="home"
-        className="relative pt-16 min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-rose/80 via-rose-light/70 to-blush"
+        className="relative pt-16 min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-[#ffe4ec] via-[#fce8f0] to-[#fdf0f5]"
       >
         <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
           {HERO_WATERMARK_POSITIONS.map((pos) => (
             <FloralWatermark
               key={pos}
-              className={`absolute w-40 h-40 text-white/15 ${pos}`}
+              className={`absolute w-40 h-40 text-[#6B1B2A]/10 ${pos}`}
             />
           ))}
           <div className="absolute inset-0 bg-gradient-to-br from-rose-dark/20 via-transparent to-transparent" />
@@ -532,11 +620,11 @@ export default function App() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.9, ease: "easeOut" }}
             >
-              <div className="mb-4">
+              <div className="mb-6 flex justify-start">
                 <img
-                  src="/assets/generated/nitya-logo-pink-transparent.dim_400x200.png"
-                  alt="Nitya Beauty Parlour"
-                  className="h-20 lg:h-24 w-auto object-contain"
+                  src="/assets/generated/nitya-logo-transparent.dim_400x400.png"
+                  alt="Nitya Beauty Parlour Logo"
+                  className="w-28 h-28 rounded-full object-cover border-4 border-white/60 shadow-xl"
                 />
               </div>
 
@@ -552,15 +640,13 @@ export default function App() {
                 </span>
               </motion.div>
 
-              <h1 className="font-serif text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-3 text-white drop-shadow-sm">
-                Luxury Beauty
+              <h1 className="font-serif text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight mb-3 text-[#6B1B2A]">
+                Nitya Professional
                 <br />
-                <span className="text-white/80 italic">at Your</span>
-                <br />
-                Fingertips
+                <span className="text-[#8B2A3A] italic">Beauty Parlour</span>
               </h1>
 
-              <p className="text-white/85 leading-relaxed mb-8 max-w-lg text-base">
+              <p className="text-[#5a1a28] leading-relaxed mb-8 max-w-lg text-base">
                 Experience the finest beauty treatments crafted specially for
                 you. From radiant facials to breathtaking bridal packages — we
                 bring out your most beautiful self.
@@ -581,7 +667,7 @@ export default function App() {
                   data-ocid="hero.secondary_button"
                   size="lg"
                   variant="outline"
-                  className="border-white/50 text-white hover:bg-white/15 hover:border-white rounded-full h-12 px-8 text-base"
+                  className="border-[#6B1B2A]/60 text-[#6B1B2A] hover:bg-[#6B1B2A]/10 hover:border-[#6B1B2A] rounded-full h-12 px-8 text-base"
                 >
                   Explore Services
                 </Button>
@@ -600,20 +686,22 @@ export default function App() {
                     label: "Experience",
                   },
                   {
-                    icon: <Star className="w-5 h-5 fill-white text-white" />,
+                    icon: (
+                      <Star className="w-5 h-5 fill-[#6B1B2A] text-[#6B1B2A]" />
+                    ),
                     value: "4.9",
                     label: "Rating",
                   },
                 ].map((s) => (
                   <div key={s.label} className="flex items-center gap-2.5">
-                    <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-white">
+                    <div className="w-10 h-10 rounded-full bg-[#6B1B2A]/15 flex items-center justify-center text-[#6B1B2A]">
                       {s.icon}
                     </div>
                     <div>
-                      <div className="font-serif font-bold text-white text-xl leading-none">
+                      <div className="font-serif font-bold text-[#6B1B2A] text-xl leading-none">
                         {s.value}
                       </div>
-                      <div className="text-white/60 text-xs mt-0.5">
+                      <div className="text-[#8B2A3A] text-xs mt-0.5">
                         {s.label}
                       </div>
                     </div>
@@ -652,7 +740,7 @@ export default function App() {
                     <div className="font-semibold text-text-dark text-sm">
                       Home Visit
                     </div>
-                    <div className="text-warm-gray text-xs">Available!</div>
+                    <div className="text-gray-600 text-xs">Available!</div>
                   </div>
                 </div>
               </motion.div>
@@ -676,50 +764,141 @@ export default function App() {
         </div>
       </section>
 
-      {/* HOME VISIT BANNER */}
-      <section className="bg-background py-6">
+      {/* HOW WE SERVE YOU */}
+      <section className="bg-background py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 bg-gradient-to-r from-rose/10 via-blush to-rose/10 border border-rose/25 rounded-2xl px-6 py-5"
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
           >
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 bg-rose/15 rounded-full flex items-center justify-center">
-                <Home className="w-6 h-6 text-rose" />
-              </div>
-              <div>
-                <h3 className="font-serif font-bold text-text-dark text-lg">
-                  Home Visit Available!
-                </h3>
-                <p className="text-warm-gray text-sm">
-                  Get salon services at your doorstep. Call or WhatsApp us!
-                </p>
-              </div>
+            <div className="inline-flex items-center gap-2 bg-blush border border-rose/25 rounded-full px-4 py-1.5 mb-4">
+              <Sparkles className="w-3.5 h-3.5 text-rose" />
+              <span className="text-rose text-xs font-medium tracking-wider uppercase">
+                Our Services
+              </span>
             </div>
-            <div className="flex gap-3">
-              <a
-                href="tel:+919693204116"
-                data-ocid="homevisit.button"
-                className="flex items-center gap-2 bg-rose text-white font-semibold px-5 py-2.5 rounded-full text-sm hover:bg-rose-dark transition-colors"
-              >
-                <Phone className="w-4 h-4" />
-                Call: 9693204116
-              </a>
-              <a
-                href="https://wa.me/919693204116"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-ocid="homevisit.button"
-                className="flex items-center gap-2 bg-[#25D366] text-white font-semibold px-5 py-2.5 rounded-full text-sm hover:bg-[#20bc5a] transition-colors"
-              >
-                <WaSvg className="w-4 h-4" />
-                WhatsApp
-              </a>
-            </div>
+            <h2 className="font-serif text-4xl lg:text-5xl font-bold text-text-dark mb-4">
+              How We Serve You
+            </h2>
+            <p className="text-gray-600 max-w-xl mx-auto text-sm leading-relaxed">
+              Choose how you'd like to experience our services — visit us at the
+              salon or let us come to you.
+            </p>
           </motion.div>
+
+          <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+            {/* Home Visit Card */}
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              data-ocid="homevisit.card"
+              className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-rose-50 via-pink-50 to-blush border border-rose/20 p-8 shadow-card hover:shadow-lg transition-all duration-300 group"
+            >
+              <FloralWatermark className="absolute -top-6 -right-6 w-32 h-32 text-rose/10 pointer-events-none" />
+              <div className="relative z-10">
+                <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-md mb-5 group-hover:scale-105 transition-transform duration-300">
+                  <Home className="w-8 h-8 text-rose" />
+                </div>
+                <div className="inline-flex items-center gap-1.5 bg-rose/10 border border-rose/20 rounded-full px-3 py-1 mb-3">
+                  <span className="w-2 h-2 rounded-full bg-rose animate-pulse" />
+                  <span className="text-rose text-xs font-semibold">
+                    Available Now
+                  </span>
+                </div>
+                <h3 className="font-serif text-2xl lg:text-3xl font-bold text-text-dark mb-1">
+                  Home Visit Available
+                </h3>
+                <p className="text-rose font-medium text-sm mb-3 font-serif italic">
+                  Professional beauty at your doorstep
+                </p>
+                <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                  Book our expert beauticians for home visit service. We come to
+                  your doorstep with all professional tools and products. No
+                  need to travel — we bring the salon experience to you!
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    type="button"
+                    onClick={() => scrollTo("Appointments")}
+                    data-ocid="homevisit.primary_button"
+                    className="flex items-center gap-2 bg-rose hover:bg-rose-dark text-white font-semibold px-6 py-2.5 rounded-full text-sm transition-colors shadow-md"
+                  >
+                    <Heart className="w-4 h-4" />
+                    Book Now
+                  </button>
+                  <a
+                    href="https://wa.me/919693204116"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-ocid="homevisit.button"
+                    className="flex items-center gap-2 bg-white border border-rose/30 hover:border-rose text-rose font-semibold px-6 py-2.5 rounded-full text-sm transition-colors"
+                  >
+                    <WaSvg className="w-4 h-4" />
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+
+            {/* In-Salon / Offline Card */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              data-ocid="salon.card"
+              className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-amber-50 via-rose-50 to-pink-50 border border-amber-200/50 p-8 shadow-card hover:shadow-lg transition-all duration-300 group"
+            >
+              <FloralWatermark className="absolute -top-6 -right-6 w-32 h-32 text-amber-400/10 pointer-events-none" />
+              <div className="relative z-10">
+                <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-md mb-5 group-hover:scale-105 transition-transform duration-300">
+                  <MapPin className="w-8 h-8 text-rose-dark" />
+                </div>
+                <div className="inline-flex items-center gap-1.5 bg-amber-100 border border-amber-200 rounded-full px-3 py-1 mb-3">
+                  <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                  <span className="text-amber-700 text-xs font-semibold">
+                    Open Daily 9AM–8PM
+                  </span>
+                </div>
+                <h3 className="font-serif text-2xl lg:text-3xl font-bold text-text-dark mb-1">
+                  Visit Our Parlour
+                </h3>
+                <p className="text-rose-dark font-medium text-sm mb-3 font-serif italic">
+                  Your beauty destination in New Delhi
+                </p>
+                <p className="text-gray-600 text-sm leading-relaxed mb-6">
+                  Visit us at our fully equipped salon in Viswakarma Colony,
+                  Tughlakabad, New Delhi for the complete beauty experience with
+                  our expert team.
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <a
+                    href="https://maps.google.com/?q=Viswakarma+Colony+Tughlakabad+New+Delhi"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-ocid="salon.primary_button"
+                    className="flex items-center gap-2 bg-rose-dark hover:bg-rose text-white font-semibold px-6 py-2.5 rounded-full text-sm transition-colors shadow-md"
+                  >
+                    <MapPin className="w-4 h-4" />
+                    Get Directions
+                  </a>
+                  <a
+                    href="tel:+919693204116"
+                    data-ocid="salon.button"
+                    className="flex items-center gap-2 bg-white border border-rose/30 hover:border-rose text-rose-dark font-semibold px-6 py-2.5 rounded-full text-sm transition-colors"
+                  >
+                    <Phone className="w-4 h-4" />
+                    Call Us
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
@@ -746,7 +925,7 @@ export default function App() {
             <h2 className="font-serif text-4xl lg:text-5xl font-bold text-text-dark mb-4">
               Our Services & Prices
             </h2>
-            <p className="text-warm-gray max-w-xl mx-auto text-sm leading-relaxed">
+            <p className="text-gray-600 max-w-xl mx-auto text-sm leading-relaxed">
               Premium beauty services at affordable prices. Home visits also
               available!
             </p>
@@ -789,7 +968,7 @@ export default function App() {
                         <h4 className="font-semibold text-text-dark text-base leading-tight mb-1">
                           {service.title}
                         </h4>
-                        <p className="text-warm-gray text-xs leading-relaxed">
+                        <p className="text-gray-600 text-xs leading-relaxed">
                           {service.description}
                         </p>
                       </div>
@@ -847,7 +1026,7 @@ export default function App() {
             <h2 className="font-serif text-4xl lg:text-5xl font-bold text-text-dark mb-4">
               Our Gallery
             </h2>
-            <p className="text-warm-gray max-w-xl mx-auto text-sm leading-relaxed">
+            <p className="text-gray-600 max-w-xl mx-auto text-sm leading-relaxed">
               A glimpse of the beauty we create every day at Nitya Beauty
               Parlour.
             </p>
@@ -979,7 +1158,7 @@ export default function App() {
                       placeholder="Priya Sharma"
                       required
                       data-ocid="booking.input"
-                      className="bg-white/10 border-white/20 text-white placeholder:text-white/35 focus:border-rose-light focus-visible:ring-rose-light/30"
+                      className="bg-white/10 border-white/20 text-white placeholder:text-white/60 focus:border-rose-light focus-visible:ring-rose-light/30"
                     />
                   </div>
 
@@ -999,7 +1178,7 @@ export default function App() {
                       placeholder="+91 96932 04116"
                       required
                       data-ocid="booking.input"
-                      className="bg-white/10 border-white/20 text-white placeholder:text-white/35 focus:border-rose-light focus-visible:ring-rose-light/30"
+                      className="bg-white/10 border-white/20 text-white placeholder:text-white/60 focus:border-rose-light focus-visible:ring-rose-light/30"
                     />
                   </div>
 
@@ -1088,7 +1267,7 @@ export default function App() {
                       placeholder="Any special requests or notes..."
                       rows={1}
                       data-ocid="booking.textarea"
-                      className="bg-white/10 border-white/20 text-white placeholder:text-white/35 focus:border-rose-light focus-visible:ring-rose-light/30 resize-none"
+                      className="bg-white/10 border-white/20 text-white placeholder:text-white/60 focus:border-rose-light focus-visible:ring-rose-light/30 resize-none"
                     />
                   </div>
 
@@ -1137,11 +1316,11 @@ export default function App() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
             <div className="lg:col-span-1">
               <img
-                src="/assets/generated/nitya-logo-pink-transparent.dim_400x200.png"
+                src="/assets/generated/nitya-logo-transparent.dim_400x400.png"
                 alt="Nitya Beauty Parlour"
-                className="h-16 w-auto object-contain mb-5 brightness-150"
+                className="h-16 w-16 object-cover rounded-full border-2 border-white/30 mb-5"
               />
-              <p className="text-white/60 text-sm leading-relaxed">
+              <p className="text-white/80 text-sm leading-relaxed">
                 Your trusted beauty partner. Premium services at affordable
                 prices. Home visits available!
               </p>
@@ -1190,7 +1369,7 @@ export default function App() {
                       type="button"
                       onClick={() => scrollTo(link)}
                       data-ocid="contact.link"
-                      className="text-white/55 hover:text-rose-light text-sm transition-colors"
+                      className="text-white/75 hover:text-rose-light text-sm transition-colors"
                     >
                       {link}
                     </button>
@@ -1206,7 +1385,7 @@ export default function App() {
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-rose-light mt-0.5 shrink-0" />
-                  <span className="text-white/60 text-sm">
+                  <span className="text-white/80 text-sm">
                     Nitya Beauty Parlour,
                     <br />
                     Viswakarma Colony, Tughlakabad,
@@ -1219,7 +1398,7 @@ export default function App() {
                   <a
                     href="tel:+919693204116"
                     data-ocid="contact.link"
-                    className="text-white/60 hover:text-rose-light text-sm transition-colors font-medium"
+                    className="text-white/80 hover:text-rose-light text-sm transition-colors font-medium"
                   >
                     +91 9693204116
                   </a>
@@ -1231,20 +1410,20 @@ export default function App() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-ocid="contact.link"
-                    className="text-white/60 hover:text-[#25D366] text-sm transition-colors"
+                    className="text-white/80 hover:text-[#25D366] text-sm transition-colors"
                   >
                     WhatsApp: 9693204116
                   </a>
                 </li>
                 <li className="flex items-center gap-3">
                   <Clock className="w-4 h-4 text-rose-light shrink-0" />
-                  <span className="text-white/60 text-sm">
+                  <span className="text-white/80 text-sm">
                     Mon–Sun: 9:00 AM – 8:00 PM
                   </span>
                 </li>
                 <li className="flex items-center gap-3">
                   <Home className="w-4 h-4 text-rose-light shrink-0" />
-                  <span className="text-white/60 text-sm font-medium">
+                  <span className="text-white/80 text-sm font-medium">
                     Home Visit Available
                   </span>
                 </li>
@@ -1255,7 +1434,7 @@ export default function App() {
               <h4 className="font-serif font-semibold text-white mb-5 text-lg">
                 Book Now
               </h4>
-              <p className="text-white/55 text-sm mb-4">
+              <p className="text-white/75 text-sm mb-4">
                 Call or WhatsApp us for appointments. Home visits available!
               </p>
               <div className="flex flex-col gap-3">
@@ -1285,11 +1464,11 @@ export default function App() {
         <div className="border-t border-white/10" />
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-white/35 text-sm">
+          <p className="text-white/60 text-sm">
             © {new Date().getFullYear()} Nitya Beauty Parlour. All rights
             reserved.
           </p>
-          <p className="text-white/30 text-xs">
+          <p className="text-white/50 text-xs">
             Built with{" "}
             <Heart className="w-3 h-3 inline fill-rose-light text-rose-light" />{" "}
             using{" "}
