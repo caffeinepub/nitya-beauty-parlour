@@ -1209,7 +1209,9 @@ export default function App() {
                   <span className="text-white/60 text-sm">
                     Nitya Beauty Parlour,
                     <br />
-                    Your City, India
+                    Viswakarma Colony, Tughlakabad,
+                    <br />
+                    Delhi - 110044
                   </span>
                 </li>
                 <li className="flex items-center gap-3">
