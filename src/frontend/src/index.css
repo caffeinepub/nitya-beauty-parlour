@@ -1,0 +1,89 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.875rem;
+
+    /* Warm cream/ivory background */
+    --background: 0.98 0.008 30;
+    /* Dark charcoal text */
+    --foreground: 0.22 0.018 15;
+    --card: 1 0 0;
+    --card-foreground: 0.22 0.018 15;
+    --popover: 1 0 0;
+    --popover-foreground: 0.22 0.018 15;
+    /* Rose pink primary */
+    --primary: 0.68 0.14 5;
+    --primary-foreground: 1 0 0;
+    /* Blush pink secondary */
+    --secondary: 0.96 0.025 5;
+    --secondary-foreground: 0.22 0.018 15;
+    --muted: 0.97 0.015 15;
+    --muted-foreground: 0.55 0.03 15;
+    --accent: 0.92 0.04 5;
+    --accent-foreground: 0.22 0.018 15;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.93 0.025 10;
+    --input: 0.93 0.025 10;
+    --ring: 0.68 0.14 5;
+    --chart-1: 0.68 0.14 5;
+    --chart-2: 0.82 0.08 5;
+    --chart-3: 0.55 0.06 30;
+    --chart-4: 0.8 0.05 20;
+    --chart-5: 0.75 0.07 60;
+    --sidebar: 0.98 0.008 30;
+    --sidebar-foreground: 0.22 0.018 15;
+    --sidebar-primary: 0.68 0.14 5;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.92 0.04 5;
+    --sidebar-accent-foreground: 0.22 0.018 15;
+    --sidebar-border: 0.93 0.025 10;
+    --sidebar-ring: 0.68 0.14 5;
+
+    /* Rose pink brand tokens */
+    --rose: 0.68 0.14 5;
+    --rose-dark: 0.38 0.1 5;
+    --rose-light: 0.82 0.08 5;
+    /* Blush */
+    --blush: 0.96 0.025 5;
+    --blush-light: 0.98 0.008 30;
+    /* Footer */
+    --footer-bg: 0.35 0.1 5;
+    /* Text */
+    --text-dark: 0.22 0.018 15;
+    --text-light: 0.98 0.008 30;
+    --warm-gray: 0.52 0.028 15;
+    /* Gold aliases kept for compat */
+    --gold: 0.82 0.08 5;
+    --gold-light: 0.9 0.04 5;
+    /* Maroon aliases pointing to rose */
+    --maroon: 0.68 0.14 5;
+    --maroon-dark: 0.38 0.1 5;
+    --maroon-light: 0.75 0.12 5;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Poppins", sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Playfair Display", serif;
+  }
+}
