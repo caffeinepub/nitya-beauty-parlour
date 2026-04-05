@@ -1,4 +1,13 @@
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600;1,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&display=swap");
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-weight: 300 600;
+  font-style: normal;
+  font-display: swap;
+}
 
 @tailwind base;
 @tailwind components;
@@ -6,65 +15,61 @@
 
 @layer base {
   :root {
-    --radius: 0.875rem;
+    --radius: 0.75rem;
 
-    /* Warm cream/ivory background */
-    --background: 0.98 0.008 30;
-    /* Dark charcoal text */
-    --foreground: 0.22 0.018 15;
-    --card: 1 0 0;
-    --card-foreground: 0.22 0.018 15;
-    --popover: 1 0 0;
-    --popover-foreground: 0.22 0.018 15;
-    /* Rose pink primary */
-    --primary: 0.68 0.14 5;
-    --primary-foreground: 1 0 0;
-    /* Blush pink secondary */
-    --secondary: 0.96 0.025 5;
-    --secondary-foreground: 0.22 0.018 15;
-    --muted: 0.97 0.015 15;
-    --muted-foreground: 0.55 0.03 15;
-    --accent: 0.92 0.04 5;
-    --accent-foreground: 0.22 0.018 15;
+    /* Soft blush pink background */
+    --background: 0.96 0.02 0;
+    /* Rich dark brown text */
+    --foreground: 0.18 0.03 20;
+    /* Near-white warm card */
+    --card: 0.99 0.005 60;
+    --card-foreground: 0.18 0.03 20;
+    --popover: 0.99 0.005 60;
+    --popover-foreground: 0.18 0.03 20;
+    /* Deep wine/maroon primary */
+    --primary: 0.35 0.12 8;
+    --primary-foreground: 0.97 0.012 60;
+    /* Dusty rose secondary */
+    --secondary: 0.78 0.08 10;
+    --secondary-foreground: 0.18 0.03 20;
+    --muted: 0.94 0.018 50;
+    --muted-foreground: 0.52 0.04 30;
+    /* Champagne gold accent */
+    --accent: 0.82 0.09 75;
+    --accent-foreground: 0.18 0.03 20;
     --destructive: 0.577 0.245 27.325;
     --destructive-foreground: 0.985 0 0;
-    --border: 0.93 0.025 10;
-    --input: 0.93 0.025 10;
-    --ring: 0.68 0.14 5;
-    --chart-1: 0.68 0.14 5;
-    --chart-2: 0.82 0.08 5;
-    --chart-3: 0.55 0.06 30;
-    --chart-4: 0.8 0.05 20;
-    --chart-5: 0.75 0.07 60;
-    --sidebar: 0.98 0.008 30;
-    --sidebar-foreground: 0.22 0.018 15;
-    --sidebar-primary: 0.68 0.14 5;
-    --sidebar-primary-foreground: 1 0 0;
-    --sidebar-accent: 0.92 0.04 5;
-    --sidebar-accent-foreground: 0.22 0.018 15;
-    --sidebar-border: 0.93 0.025 10;
-    --sidebar-ring: 0.68 0.14 5;
+    --border: 0.9 0.025 40;
+    --input: 0.9 0.025 40;
+    --ring: 0.35 0.12 8;
+    --chart-1: 0.35 0.12 8;
+    --chart-2: 0.82 0.09 75;
+    --chart-3: 0.78 0.08 10;
+    --chart-4: 0.55 0.06 30;
+    --chart-5: 0.7 0.07 60;
+    --sidebar: 0.97 0.012 60;
+    --sidebar-foreground: 0.18 0.03 20;
+    --sidebar-primary: 0.35 0.12 8;
+    --sidebar-primary-foreground: 0.97 0.012 60;
+    --sidebar-accent: 0.82 0.09 75;
+    --sidebar-accent-foreground: 0.18 0.03 20;
+    --sidebar-border: 0.9 0.025 40;
+    --sidebar-ring: 0.35 0.12 8;
 
-    /* Rose pink brand tokens */
-    --rose: 0.68 0.14 5;
-    --rose-dark: 0.38 0.1 5;
-    --rose-light: 0.82 0.08 5;
-    /* Blush */
-    --blush: 0.96 0.025 5;
-    --blush-light: 0.98 0.008 30;
-    /* Footer */
-    --footer-bg: 0.35 0.1 5;
-    /* Text */
-    --text-dark: 0.22 0.018 15;
-    --text-light: 0.98 0.008 30;
-    --warm-gray: 0.52 0.028 15;
-    /* Gold aliases kept for compat */
-    --gold: 0.82 0.08 5;
-    --gold-light: 0.9 0.04 5;
-    /* Maroon aliases pointing to rose */
-    --maroon: 0.68 0.14 5;
-    --maroon-dark: 0.38 0.1 5;
-    --maroon-light: 0.75 0.12 5;
+    /* Brand token palette */
+    --wine: 0.35 0.12 8;
+    --wine-dark: 0.22 0.09 8;
+    --wine-light: 0.48 0.1 8;
+    --wine-pale: 0.92 0.04 10;
+    --gold: 0.82 0.09 75;
+    --gold-dark: 0.65 0.1 68;
+    --gold-light: 0.91 0.05 75;
+    --rose-dust: 0.78 0.08 10;
+    --rose-pale: 0.93 0.04 15;
+    --ivory: 0.97 0.012 60;
+    --footer-bg: 0.2 0.05 8;
+    --text-rich: 0.18 0.03 20;
+    --text-muted: 0.52 0.04 30;
   }
 
   * {
@@ -75,15 +80,161 @@
     scroll-behavior: smooth;
   }
 
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(0.95 0.012 60);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.45 0.1 8);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.35 0.12 8);
+  }
+
+  /* Selection styling */
+  ::selection {
+    background: oklch(0.35 0.12 8);
+    color: oklch(0.97 0.012 60);
+  }
+
   body {
     @apply bg-background text-foreground;
-    font-family: "Poppins", sans-serif;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.01em;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: "Playfair Display", serif;
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    font-weight: 300;
+    line-height: 1.75;
+  }
+}
+
+@layer utilities {
+  .font-cormorant {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-style: italic;
+  }
+
+  /* Gold shimmer sweep animation */
+  .shimmer-gold {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      oklch(0.82 0.09 75 / 0.8) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer-sweep 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer-sweep {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  /* Uppercase label tracking */
+  .label-caps {
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+
+  /* Nav underline hover effect */
+  .nav-link-hover {
+    position: relative;
+  }
+  .nav-link-hover::after {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: oklch(0.35 0.12 8);
+    transition: width 0.3s ease;
+  }
+  .nav-link-hover:hover::after {
+    width: 100%;
+  }
+
+  /* Gold underline for stats */
+  .gold-underline {
+    border-bottom: 2px solid oklch(0.82 0.09 75);
+    padding-bottom: 2px;
+  }
+
+  /* Diagonal texture for gallery */
+  .diagonal-texture {
+    background-image: repeating-linear-gradient(
+      135deg,
+      oklch(0.82 0.09 75 / 0.04) 0px,
+      oklch(0.82 0.09 75 / 0.04) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+  }
+
+  /* Service card left border */
+  .service-card-border {
+    border-left: 3px solid;
+    border-image: linear-gradient(
+        to bottom,
+        oklch(0.35 0.12 8),
+        oklch(0.82 0.09 75),
+        transparent
+      )
+      1;
+  }
+
+  /* Pulse green dot */
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.6;
+      transform: scale(1.3);
+    }
+  }
+  .pulse-dot {
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  /* Ornamental separator */
+  .ornament-line {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .ornament-line::before,
+  .ornament-line::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      oklch(0.82 0.09 75 / 0.6),
+      transparent
+    );
   }
 }

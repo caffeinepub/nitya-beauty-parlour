@@ -6,7 +6,8 @@ export default {
     extend: {
       fontFamily: {
         serif: ["Playfair Display", "Georgia", "serif"],
-        sans: ["Poppins", "system-ui", "sans-serif"],
+        sans: ["Plus Jakarta Sans", "system-ui", "sans-serif"],
+        cormorant: ["Cormorant Garamond", "Georgia", "serif"],
       },
       colors: {
         background: "oklch(var(--background) / <alpha-value>)",
@@ -42,31 +43,44 @@ export default {
         border: "oklch(var(--border) / <alpha-value>)",
         input: "oklch(var(--input) / <alpha-value>)",
         ring: "oklch(var(--ring) / <alpha-value>)",
-        rose: {
-          DEFAULT: "oklch(var(--rose) / <alpha-value>)",
-          dark: "oklch(var(--rose-dark) / <alpha-value>)",
-          light: "oklch(var(--rose-light) / <alpha-value>)",
-        },
-        blush: {
-          DEFAULT: "oklch(var(--blush) / <alpha-value>)",
-          light: "oklch(var(--blush-light) / <alpha-value>)",
-        },
-        maroon: {
-          DEFAULT: "oklch(var(--maroon) / <alpha-value>)",
-          dark: "oklch(var(--maroon-dark) / <alpha-value>)",
-          light: "oklch(var(--maroon-light) / <alpha-value>)",
+        wine: {
+          DEFAULT: "oklch(var(--wine) / <alpha-value>)",
+          dark: "oklch(var(--wine-dark) / <alpha-value>)",
+          light: "oklch(var(--wine-light) / <alpha-value>)",
+          pale: "oklch(var(--wine-pale) / <alpha-value>)",
         },
         gold: {
           DEFAULT: "oklch(var(--gold) / <alpha-value>)",
+          dark: "oklch(var(--gold-dark) / <alpha-value>)",
           light: "oklch(var(--gold-light) / <alpha-value>)",
         },
-        "text-dark": "oklch(var(--text-dark) / <alpha-value>)",
-        "text-light": "oklch(var(--text-light) / <alpha-value>)",
-        "warm-gray": "oklch(var(--warm-gray) / <alpha-value>)",
+        rose: {
+          dust: "oklch(var(--rose-dust) / <alpha-value>)",
+          pale: "oklch(var(--rose-pale) / <alpha-value>)",
+          /* legacy compat */
+          DEFAULT: "oklch(var(--wine) / <alpha-value>)",
+          dark: "oklch(var(--wine-dark) / <alpha-value>)",
+          light: "oklch(var(--rose-dust) / <alpha-value>)",
+        },
+        ivory: "oklch(var(--ivory) / <alpha-value>)",
         "footer-bg": "oklch(var(--footer-bg) / <alpha-value>)",
-        "dark-brown": "oklch(var(--text-dark) / <alpha-value>)",
-        "gold-light": "oklch(var(--gold-light) / <alpha-value>)",
-        "blush-deep": "oklch(var(--blush) / <alpha-value>)",
+        "text-rich": "oklch(var(--text-rich) / <alpha-value>)",
+        "text-muted": "oklch(var(--text-muted) / <alpha-value>)",
+        /* Legacy aliases */
+        blush: {
+          DEFAULT: "oklch(var(--rose-pale) / <alpha-value>)",
+          light: "oklch(var(--ivory) / <alpha-value>)",
+        },
+        maroon: {
+          DEFAULT: "oklch(var(--wine) / <alpha-value>)",
+          dark: "oklch(var(--wine-dark) / <alpha-value>)",
+          light: "oklch(var(--wine-light) / <alpha-value>)",
+        },
+        "text-dark": "oklch(var(--text-rich) / <alpha-value>)",
+        "text-light": "oklch(var(--ivory) / <alpha-value>)",
+        "warm-gray": "oklch(var(--text-muted) / <alpha-value>)",
+        "rose-dark": "oklch(var(--wine-dark) / <alpha-value>)",
+        "rose-light": "oklch(var(--rose-dust) / <alpha-value>)",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -74,11 +88,19 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       boxShadow: {
-        rose: "0 4px 24px -4px oklch(0.68 0.14 5 / 0.25)",
-        pink: "0 4px 24px -4px oklch(0.82 0.08 5 / 0.20)",
-        card: "0 2px 20px -2px oklch(0.68 0.14 5 / 0.10)",
-        gold: "0 4px 24px -4px oklch(0.82 0.08 5 / 0.25)",
-        maroon: "0 4px 24px -4px oklch(0.68 0.14 5 / 0.25)",
+        wine: "0 4px 28px -4px oklch(0.35 0.12 8 / 0.30)",
+        gold: "0 4px 28px -4px oklch(0.82 0.09 75 / 0.40)",
+        card: "0 2px 20px -2px oklch(0.35 0.12 8 / 0.08), 0 1px 4px oklch(0.35 0.12 8 / 0.04)",
+        luxury: "0 8px 40px -8px oklch(0.35 0.12 8 / 0.25), 0 2px 8px oklch(0.35 0.12 8 / 0.06)",
+        /* legacy compat */
+        rose: "0 4px 24px -4px oklch(0.35 0.12 8 / 0.25)",
+        pink: "0 4px 24px -4px oklch(0.78 0.08 10 / 0.20)",
+        maroon: "0 4px 24px -4px oklch(0.35 0.12 8 / 0.25)",
+      },
+      backgroundImage: {
+        "gold-gradient": "linear-gradient(135deg, oklch(0.82 0.09 75), oklch(0.65 0.10 68))",
+        "wine-gradient": "linear-gradient(135deg, oklch(0.35 0.12 8), oklch(0.22 0.09 8))",
+        "ivory-gradient": "linear-gradient(135deg, oklch(0.97 0.012 60), oklch(0.93 0.018 40))",
       },
     },
   },
